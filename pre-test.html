@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>HTML</title>
+</head>
+
+<body>
+
+    <h1>Cek Console</h1>
+
+    <script>
+
+        function generatePascal(numRows) {
+            const res = [];
+            for (let i = 0; i < numRows; i++) {
+                res[i] = [];
+                res[i][0] = 1;
+                res[i][i] = 1;
+                for (let j = 1; j < i; j++) {
+                    res[i][j] = res[i - 1][j] + res[i - 1][j - 1];
+                }
+            }
+            return res;
+        }
+        const pascal = generatePascal(15);
+
+        for (let i = 0; i < pascal.length; i++) {
+            let totalDalam = 0;
+            for (let j = 0; j < pascal[i].length; j++) {
+                if (j !== 0 && j !== pascal[i].length - 1) {
+                    totalDalam += pascal[i][j];
+                }
+            }
+            console.log(pascal[i].join(" ") + " == " + totalDalam);
+        }
+
+        for (let i = pascal.length - 1; i >= 0; i--) {
+
+            let totalDalam = 0;
+
+            for (let j = 0; j < pascal[i].length; j++) {
+                if (j !== 0 && j !== pascal[i].length - 1) {
+                    totalDalam += pascal[i][j];
+                }
+            }
+
+            console.log(pascal[i].join(" ") + " == " + totalDalam);
+        }
+
+
+        for (let i = 0; i < pascal.length; i++) {
+            let barisBaru = [];
+
+            for (let j = 0; j < pascal[i].length; j++) {
+                const angka = pascal[i][j];
+
+
+                if (j === 0 || j === pascal[i].length - 1) {
+
+                    barisBaru.push(angka);
+                }
+
+                else {
+                    if (angka % 2 === 0) {
+
+                        barisBaru.push(angka + "gn");
+                    } else {
+
+                        barisBaru.push(angka + "gj");
+                    }
+                }
+            }
+
+
+            console.log(barisBaru.join(" "));
+        }
+    </script>
+
+</body>
+
+</html>
